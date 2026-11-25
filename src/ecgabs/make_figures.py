@@ -36,6 +36,7 @@ EXPLORE_RECORDS = [5, 57]
 CLASSES = ["N", "S", "V", "F"]
 EXPECTED_DS2_F = 383
 EXPECTED_213_F = 361
+MIN_BIN_COUNT = 30
 N_INCART_RECORDS, N_DS2_RECORDS = 75, 22
 
 def fail(msg):
@@ -198,14 +199,17 @@ def fig4_reliability():
                 p = softmax(logits)
                 mc, acc, _ = reliability_bins(p, d["y"])
                 mcs.append(mc); accs.append(acc); eces.append(ece(p, d["y"]))
+            cnts = [reliability_bins(softmax(load_npz(split, s)["logits"] / T[s] if scaled else load_npz(split, s)["logits"]), load_npz(split, s)["y"])[2] for s in SEEDS]
             mc_m = np.nanmean(np.array(mcs), axis=0); acc_m = np.nanmean(np.array(accs), axis=0)
-            ok = np.isfinite(mc_m) & np.isfinite(acc_m)
+            cnt_m = np.mean(np.array(cnts), axis=0)
+            ok = np.isfinite(mc_m) & np.isfinite(acc_m) & np.greater_equal(cnt_m, MIN_BIN_COUNT)
             ax.plot([0, 1], [0, 1], color="0.6", lw=0.6, ls=":")
             ax.plot(mc_m[ok], acc_m[ok], "o-", color=col, ms=2.5, lw=0.9)
             ax.set_title(f"{lbl}, {title}  ECE={np.mean(eces):.3f}±{np.std(eces, ddof=1):.3f}", fontsize=7)
             ax.set_xlim(0, 1); ax.set_ylim(0, 1)
             if row == 1: ax.set_xlabel("Predicted confidence")
             if c_i == 0: ax.set_ylabel("Observed accuracy")
+            if row == 1 and c_i == 1: ax.text(0.03, 0.90, f"Bins with {MIN_BIN_COUNT}+ beats/seed", transform=ax.transAxes, fontsize=6, color="0.35")
     return fig
 
 def fig5_exploratory():
