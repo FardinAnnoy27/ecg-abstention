@@ -147,8 +147,7 @@ def main():
     print(long[long.key.isin(["total_gap", "thr_inc", "rank", "thr_ds2", "frac_threshold",
                               "cov_dev_incart", "abs_cov_dev_incart"])]
           .to_string(index=False))
-    print(f"
-Written to {RES}/")
+    print(f"\nWritten to {RES}/")
 
 
 if __name__ == "__main__":
