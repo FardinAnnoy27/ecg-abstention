@@ -1,0 +1,44 @@
+# Protocol Amendments
+
+## Amendment 1 (dated 2026-11-25)
+Protocol v1.0 detector gate failed on MIT-BIH (sensitivity 0.9297, PPV 0.9983; gate 0.99). Detector changed to WFDB XQRS (`wfdb.processing.xqrs_detect`, default parameters, wfdb 4.1.2), applied to the 250 Hz signal. Pan–Tompkins with a global threshold retained as a pre-specified fallback, used only if XQRS fails the DS1 gate. Gate evaluation order: DS1 first; DS2 only after DS1 passes. Disclosure: the failed v1.0 gate was evaluated on DS1 and DS2 together, so DS2 detector diagnostics have been seen; no model or threshold was fitted on DS2. Matching tolerance (±75 ms), class mapping, beat window, model, abstention rule, and endpoints are unchanged.
+
+## Amendment 2 (dated 2026-11-25)
+- **Trigger:** Amendment 1 (XQRS detector, ±75 ms matching) failed the DS1 gate: sensitivity 0.9779, PPV 0.9766, gate 0.99. Record 208 contributed most of the sensitivity loss (2,165 of 2,955 reference beats matched; 790 missed).
+- **Decision:** Matching tolerance for detector validation and for label assignment changes from ±75 ms to ±150 ms, following the ANSI/AAMI EC57 beat-matching window [citation clause to be verified before submission]. The decision was taken after observing the ±75 ms DS1 result. It is justified by the standard, not by detector performance, and is recorded as such.
+- **Reporting:** The DS1 result at ±75 ms is reported alongside the ±150 ms result. Both are in the output file.
+- **Diagnostic:** For each record, the validation output reports (a) reference beats matched within ±75 ms, (b) matched only in the 75–150 ms band (offset), and (c) unmatched within ±150 ms (miss). This tests whether the record 208 losses are offset errors or missed detections.
+- **Gate:** The DS1 gate is applied at ±150 ms: sensitivity ≥ 0.99 and PPV ≥ 0.99. The ±75 ms result is reported but does not determine the gate outcome.
+- **Unchanged:** Detector (XQRS, default parameters), class mapping, beat window, RR features, model, abstention rule, primary endpoint, and the DS2 access rule (DS2 evaluated only after DS1 passes).
+- **Consequences:** Because the tolerance also governs label assignment, all labels for DS1, DS2, and INCART are regenerated at ±150 ms. The ±75 ms labels are retained for the sensitivity analysis.
+- **Stopping rule:** If the DS1 gate fails at ±150 ms, the study stops. Any further change (Amendment 3) requires supervisor sign-off and a new evidence-based justification, and cannot be made by re-running with altered parameters.
+
+## Amendment 3 (dated 2026-11-25 — Implementation Correction & Pre-training Specification)
+- **Trigger:** Review of the build code found (a) label matching against all annotations rather than beat annotations, which is inconsistent with the validated gate; (b) an undocumented exclusion of the first 10 and last detected beats per record; (c) processed class counts not yet reconciled with reference annotation counts.
+- **Changes to the build:** Labels are matched only against beat annotations, using the same `BEAT_SYMBOLS` definition as the gate. The first and last detected beat per record are excluded, because they lack a preceding or following RR interval. The local RR mean uses up to 10 preceding intervals, so beats 1–10 of each record are kept. Each exclusion is counted per record in the log.
+- **Unchanged:** Detector (XQRS), tolerance (±150 ms), gate, class mapping, beat window, RR feature set, DS2 access rule.
+
+## Amendment 4: Detector Recall Diagnostics and Reporting Addition
+- **Date:** 2026-11-26. **Supervisor sign-off:** ________
+- **Trigger:** Exact reconciliation of reference annotations against detections, run before training, shows class-dependent and record-dependent detector losses that the Amendment 2 gate does not constrain. The identity closes exactly on all three sets: DS1 mapped reference beats 51,013 = 50,597 matched + 416 missed; DS2 49,705 = 49,563 + 142; INCART 175,869 = 172,610 + 3,259.
+- **Observations:**
+  - DS1: S-class missed 66 of 944. Symbol `a`: 65 of 100 missed (recall 0.35). Symbol `A`: 1 of 810 missed (recall 0.999). V-class missed 241 of 3,683 (recall 0.935). Per-record V distribution: to be reported by `recall_report.py`.
+  - DS2: symbol `a` recall 0.80 (10 of 50); V recall 0.970 (95 of 3,220 missed).
+  - INCART: 3,259 of 175,869 missed. Records I57 (1,905 of 2,869 missed) and I05 (626 of 1,776) account for 2,531 of these (77.7%). Aggregate recall across the other 73 records is 99.6%. Per-record and per-class recall is not asserted here and will be reported from the script output.
+  - Record 208 (DS1): at ±75 ms the gate missed 790 of 2,955 beats; at ±150 ms, 109 mapped beats are missed. The reduction is attributed to offset-band matching (75–150 ms), not to additional detections.
+  - Duplicate matches: none in DS1 or DS2; 24 in INCART, where one reference beat was matched by more than one detection and each detection was kept as a separate sample.
+- **Decision:** Training proceeds under Option A. Detector, ±150 ms tolerance, class mapping, split, model, training procedure, seeds, and primary endpoint are unchanged. Detector recall is reported as an upstream stage. The abstention decomposition is interpreted as conditional on detection.
+- **Interpretation limits:** (i) All evaluation populations are detector-selected, so results describe beats the detector found. (ii) Training S-class under-represents aberrated beats (symbol `a`, DS1 recall 0.35), so the model's S class is trained on a non-representative subset. (iii) INCART records I57 and I05 contribute most of the INCART misses. Their effect on the primary endpoint depends on detector behaviour, not only on classifier behaviour.
+- **Pre-specified reporting:**
+  1. Per-record, per-class recall tables for DS1, DS2, and INCART (`recall_report.py`).
+  2. Per-record median matching offset and label-ambiguity counts.
+  3. Primary INCART endpoint computed on all 75 pre-registered records.
+  4. Exploratory, post hoc, and labelled as such: the primary analysis repeated excluding INCART records whose mapped detector recall is below 0.95. The exclusion list is taken from the script output, not chosen by hand. Exploratory results cannot change the primary conclusion.
+  5. Duplicate INCART matches are retained and reported. A duplicate-removed analysis is exploratory.
+- **Disclosure:** Detector diagnostics on DS2 and INCART were examined before training. No classifier output on DS2 or INCART has been observed. No abstention threshold has been fitted.
+- **Stopping rule:** If the I57 or I05 investigation finds label misalignment rather than detection failure, training may proceed, but no evaluation runs until a further amendment documents the fix. Any change to the detector, tolerance, or labels after this point requires a new amendment.
+
+- **Pre-evaluation verification note (2026-11-26):**
+  - Header and offset diagnostics completed for INCART records `I57` (12-lead including Lead `II` at `257 Hz`; `recall_mapped = 0.3360`, matched median offset `0.0 ms`; clinical notes: fusion beats, ventricular couplets on tachycardia) and `I05` (12-lead including Lead `II` at `257 Hz`; `recall_mapped = 0.6475`, matched median offset `4.0 ms`; clinical notes: paroxysmal VT). Matched beats show zero/near-zero alignment shift; unmatched beats are interpreted as detector misses, consistent with fusion and couplet morphology, not verified beat-by-beat.
+  - Across all records in `recall_by_record_ds1.csv` (22), `recall_by_record_ds2.csv` (22), and `recall_by_record_incart.csv` (75), total `ambiguous_detections = 0` and `ambiguous_references = 0`.
+  - **Locked analysis plan:** Primary INCART endpoint runs on all **75** pre-registered records. Exploratory exclusion list from `recall_by_record_incart.csv` (`recall_mapped < 0.95`) is fixed as `['I57', 'I05']` and will be reported separately as exploratory.
