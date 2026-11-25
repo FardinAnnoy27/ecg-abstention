@@ -193,3 +193,8 @@ seed,rec,total_F,acc_F,err_F,mean_conf_acc_F
 4,219,1,1,1,0.9417867660522461
 4,233,11,9,9,0.9421473741531372
 ```
+
+## Publication Figures (Step 5)
+- Script: src/ecgabs/make_figures.py
+- Figures commit: a6ac17d04a2aabb111fc81cc07db9cdaf5613168
+- Files generated in figures/: fig1_risk_coverage, fig2_decomposition, fig3_per_class_risk, fig4_reliability, fig5_exclusion_sensitivity_EXPLORATORY (.pdf, .png, .provenance.json)
