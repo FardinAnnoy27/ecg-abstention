@@ -198,3 +198,8 @@ seed,rec,total_F,acc_F,err_F,mean_conf_acc_F
 - Script: src/ecgabs/make_figures.py
 - Figures commit: a6ac17d04a2aabb111fc81cc07db9cdaf5613168
 - Files generated in figures/: fig1_risk_coverage, fig2_decomposition, fig3_per_class_risk, fig4_reliability, fig5_exclusion_sensitivity_EXPLORATORY (.pdf, .png, .provenance.json)
+
+## Figure 4 Bin-Count Fix & Provenance Update
+- Exploratory CSV input: results/exploratory_aggregate_excl_I05_I57.csv (committed at b60b714)
+- Updated Figure 4 to suppress sparse low-confidence bins (requires 30+ beats/seed mean; removes 0.2-0.8 beat noise in [0.20, 0.267) bin)
+- Regenerated figures commit: 06f56bb8f171299a34ff7d44f1f930d547f46b0b
