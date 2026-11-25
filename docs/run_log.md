@@ -207,3 +207,6 @@ seed,rec,total_F,acc_F,err_F,mean_conf_acc_F
 ## Environment & Parameter Verification (2026-11-26)
 - Verified fresh `ECGAbstainNet()` trainable parameters = `16,084` (`16,311` including 227 BatchNorm running-stats buffers).
 - Rebuilt MIT-BIH record `101` under frozen environment (`Python 3.14.6`, `wfdb 5.2.0`): exact bit-for-bit match with `data/processed/mitdb_ds1.npz` (`SHA-256 = 26dbcc852e9feb2b045b8fc67ba65ad283bd018af983b8344f1c4a28ee26ed3b`).
+
+## Terminology Addendum Logged (2026-11-26)
+- Added dated Terminology Addendum to `docs/amendments.md` clarifying internal version-control lock wording vs. external pre-registration.
