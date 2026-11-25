@@ -42,3 +42,8 @@ Protocol v1.0 detector gate failed on MIT-BIH (sensitivity 0.9297, PPV 0.9983; g
   - Header and offset diagnostics completed for INCART records `I57` (12-lead including Lead `II` at `257 Hz`; `recall_mapped = 0.3360`, matched median offset `0.0 ms`; clinical notes: fusion beats, ventricular couplets on tachycardia) and `I05` (12-lead including Lead `II` at `257 Hz`; `recall_mapped = 0.6475`, matched median offset `4.0 ms`; clinical notes: paroxysmal VT). Matched beats show zero/near-zero alignment shift; unmatched beats are interpreted as detector misses, consistent with fusion and couplet morphology, not verified beat-by-beat.
   - Across all records in `recall_by_record_ds1.csv` (22), `recall_by_record_ds2.csv` (22), and `recall_by_record_incart.csv` (75), total `ambiguous_detections = 0` and `ambiguous_references = 0`.
   - **Locked analysis plan:** Primary INCART endpoint runs on all **75** pre-registered records. Exploratory exclusion list from `recall_by_record_incart.csv` (`recall_mapped < 0.95`) is fixed as `['I57', 'I05']` and will be reported separately as exploratory.
+
+## Clarification 1: Seed-Aggregation Interval and Exploratory Exclusion Criterion (2026-11-26)
+- Across-seed 95% CI: two-sided Student t-interval across K=5 seeds (df=4, t=2.7764), reported alongside per-seed cluster-bootstrap tables.
+- Descriptive counts: per-class total beats, patient counts, and accepted beat counts at 80% coverage on DS2 and INCART.
+- Pre-specified exploratory exclusion survival criterion (removing I05 and I57, leaving 73 INCART records): ranking finding survives if seed-averaged rank and aurc_diff remain positive with 95% df=4 t-intervals excluding zero.
