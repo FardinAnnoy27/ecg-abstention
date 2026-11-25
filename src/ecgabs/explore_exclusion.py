@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .config import SEEDS, PRIMARY_COVERAGE, BOOT_DRAWS, BOOT_SEED
+from .config import SEEDS, PRIMARY_COVERAGE, N_BOOT, BOOT_SEED
 from .metrics import softmax, threshold_for_coverage
 from .evaluate import gap_stats, bootstrap_draws
 from .aggregate import seed_t_interval
@@ -56,7 +56,7 @@ def eval_seed_excluded(seed):
     tau = threshold_for_coverage(pv.max(axis=1), PRIMARY_COVERAGE)
     pt = gap_stats(pd_, d["y"], pi, yi, tau, PRIMARY_COVERAGE)
     draws = bootstrap_draws(pd_, d["y"], d["rec"], pi, yi, pati,
-                            tau, PRIMARY_COVERAGE, BOOT_DRAWS, BOOT_SEED + seed)
+                            tau, PRIMARY_COVERAGE, N_BOOT, BOOT_SEED + seed)
 
     rows = []
     for k, val in pt.items():
