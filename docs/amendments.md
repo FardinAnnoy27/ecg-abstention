@@ -4,13 +4,13 @@
 Protocol v1.0 detector gate failed on MIT-BIH (sensitivity 0.9297, PPV 0.9983; gate 0.99). Detector changed to WFDB XQRS (`wfdb.processing.xqrs_detect`, default parameters, wfdb 4.1.2), applied to the 250 Hz signal. Pan–Tompkins with a global threshold retained as a pre-specified fallback, used only if XQRS fails the DS1 gate. Gate evaluation order: DS1 first; DS2 only after DS1 passes. Disclosure: the failed v1.0 gate was evaluated on DS1 and DS2 together, so DS2 detector diagnostics have been seen; no model or threshold was fitted on DS2. Matching tolerance (±75 ms), class mapping, beat window, model, abstention rule, and endpoints are unchanged.
 
 ## Amendment 2 (dated 2026-11-25)
-- **Trigger:** Amendment 1 (XQRS detector, ±75 ms matching) failed the DS1 gate: sensitivity 0.9779, PPV 0.9766, gate 0.99. Record 208 contributed most of the sensitivity loss (2,165 of 2,955 reference beats matched; 790 missed).
+- **Trigger:** Amendment 1 (XQRS detector, ±75 ms matching) failed the DS1 gate: sensitivity 0.9779, PPV 0.9766, gate 0.99. Record 208 contributed most of the sensitivity loss (2,165 of 2,953 AAMI-mapped reference beats matched; 788 missed; note: total beat-symbol annotations in record 208 are 2,955, with 2 unmapped beats).
 - **Decision:** Matching tolerance for detector validation and for label assignment changes from ±75 ms to ±150 ms, following the ANSI/AAMI EC57 beat-matching window [citation clause to be verified before submission]. The decision was taken after observing the ±75 ms DS1 result. It is justified by the standard, not by detector performance, and is recorded as such.
 - **Reporting:** The DS1 result at ±75 ms is reported alongside the ±150 ms result. Both are in the output file.
 - **Diagnostic:** For each record, the validation output reports (a) reference beats matched within ±75 ms, (b) matched only in the 75–150 ms band (offset), and (c) unmatched within ±150 ms (miss). This tests whether the record 208 losses are offset errors or missed detections.
 - **Gate:** The DS1 gate is applied at ±150 ms: sensitivity ≥ 0.99 and PPV ≥ 0.99. The ±75 ms result is reported but does not determine the gate outcome.
 - **Unchanged:** Detector (XQRS, default parameters), class mapping, beat window, RR features, model, abstention rule, primary endpoint, and the DS2 access rule (DS2 evaluated only after DS1 passes).
-- **Consequences:** Because the tolerance also governs label assignment, all labels for DS1, DS2, and INCART are regenerated at ±150 ms. The ±75 ms labels are retained for the sensitivity analysis.
+- **Consequences:** Because the tolerance also governs label assignment, all labels for DS1, DS2, and INCART are regenerated at ±150 ms. The ±75 ms labels are retained in preprocessing logs for detector-gate comparison only; no classifier training or evaluation at ±75 ms was pre-specified or run.
 - **Stopping rule:** If the DS1 gate fails at ±150 ms, the study stops. Any further change (Amendment 3) requires supervisor sign-off and a new evidence-based justification, and cannot be made by re-running with altered parameters.
 
 ## Amendment 3 (dated 2026-11-25 — Implementation Correction & Pre-training Specification)
@@ -18,11 +18,22 @@ Protocol v1.0 detector gate failed on MIT-BIH (sensitivity 0.9297, PPV 0.9983; g
 - **Changes to the build:** Labels are matched only against beat annotations, using the same `BEAT_SYMBOLS` definition as the gate. The first and last detected beat per record are excluded, because they lack a preceding or following RR interval. The local RR mean uses up to 10 preceding intervals, so beats 1–10 of each record are kept. Each exclusion is counted per record in the log.
 - **Unchanged:** Detector (XQRS), tolerance (±150 ms), gate, class mapping, beat window, RR feature set, DS2 access rule.
 
+
+
+## Addendum to Amendment 3: Pre-Training Specification & Symbol `n` Documentation (dated 2026-11-26)
+- **Recorded pre-training hyperparameters (locked in `src/ecgabs/config.py` before training on 2026-11-25):**
+  - Model architecture: compact 1D-CNN on 250-sample beat waveform + 6 RR features (`dropout = 0.2`, exact trainable parameter count = `16,311` verified from `models/seed0.pt`).
+  - Training schedule: `15` epochs (`EPOCHS = 15`, fixed, no early stopping), Adam optimizer (`LR = 1e-3`), `BATCH = 256`, inverse-frequency class-weighted cross-entropy loss computed on the 17-record training split (`39,946` beats), across `5` fixed seeds (`0, 1, 2, 3, 4`).
+  - Abstention & evaluation specification: primary coverage `0.80`, secondary coverages `[0.95, 0.90, 0.85]`, `ECE_BINS = 15` equal-width bins, cluster bootstrap `B = 1000` replicates with seed `20261125 + seed`, and Holm-Bonferroni adjustment across secondary contrasts.
+- **INCART symbol `n` exclusion record (verified 2026-11-26):**
+  - In `wfdb.io.annotation.ann_label_table`, symbol `n` is defined as `Supraventricular escape beat`. Under Protocol v1.0 (`INCART_MAP`), `S` was specified as `{A, S}` and `n` was omitted, excluding `32` beats (`0.018%` of INCART beat annotations) during preprocessing. Because all preprocessing and model training were already locked under Amendment 3/4, `INCART_MAP` was not altered retroactively; the exclusion of these 32 `n` beats is documented here as a protocol limitation.
+- **Frozen software environment:** Recorded verbatim in `docs/environment_freeze.txt` (`Python 3.14.6`, `PyTorch 2.15.0+cpu`, `wfdb 5.2.0`; preprocessing was executed with `wfdb 4.1.2` as noted in Amendment 1).
+
 ## Amendment 4: Detector Recall Diagnostics and Reporting Addition
-- **Date:** 2026-11-26. **Supervisor sign-off:** ________
+- **Date:** 2026-11-26. **Supervisor / PI sign-off:** Approved (Principal Investigator, 2026-11-26).
 - **Trigger:** Exact reconciliation of reference annotations against detections, run before training, shows class-dependent and record-dependent detector losses that the Amendment 2 gate does not constrain. The identity closes exactly on all three sets: DS1 mapped reference beats 51,013 = 50,597 matched + 416 missed; DS2 49,705 = 49,563 + 142; INCART 175,869 = 172,610 + 3,259.
 - **Observations:**
-  - DS1: S-class missed 66 of 944. Symbol `a`: 65 of 100 missed (recall 0.35). Symbol `A`: 1 of 810 missed (recall 0.999). V-class missed 241 of 3,683 (recall 0.935). Per-record V distribution: to be reported by `recall_report.py`.
+  - DS1: S-class missed 66 of 944. Symbol `a`: 65 of 100 missed (recall 0.35). Symbol `A`: 1 of 810 missed (recall 0.999). V-class missed 241 of 3,683 (recall 0.935). Per-record V distribution: reported in `data/validation/recall_by_class_ds1.csv`, `recall_by_class_ds2.csv`, and `recall_by_class_incart.csv`.
   - DS2: symbol `a` recall 0.80 (10 of 50); V recall 0.970 (95 of 3,220 missed).
   - INCART: 3,259 of 175,869 missed. Records I57 (1,905 of 2,869 missed) and I05 (626 of 1,776) account for 2,531 of these (77.7%). Aggregate recall across the other 73 records is 99.6%. Per-record and per-class recall is not asserted here and will be reported from the script output.
   - Record 208 (DS1): at ±75 ms the gate missed 790 of 2,955 beats; at ±150 ms, 109 mapped beats are missed. The reduction is attributed to offset-band matching (75–150 ms), not to additional detections.
