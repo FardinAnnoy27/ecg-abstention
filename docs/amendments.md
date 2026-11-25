@@ -22,12 +22,12 @@ Protocol v1.0 detector gate failed on MIT-BIH (sensitivity 0.9297, PPV 0.9983; g
 
 ## Addendum to Amendment 3: Pre-Training Specification & Symbol `n` Documentation (dated 2026-11-26)
 - **Recorded pre-training hyperparameters (locked in `src/ecgabs/config.py` before training on 2026-11-25):**
-  - Model architecture: compact 1D-CNN on 250-sample beat waveform + 6 RR features (`dropout = 0.2`, exact trainable parameter count = `16,311` verified from `models/seed0.pt`).
+  - Model architecture: compact 1D-CNN on 250-sample beat waveform + 6 RR features (`dropout = 0.2`, exact trainable parameter count = `16,084` verified via `sum(p.numel() for p in ECGAbstainNet().parameters())` (plus `227` non-trainable BatchNorm running-stat buffer elements = `16,311` total state-dict elements in `models/seed0.pt`)).
   - Training schedule: `15` epochs (`EPOCHS = 15`, fixed, no early stopping), Adam optimizer (`LR = 1e-3`), `BATCH = 256`, inverse-frequency class-weighted cross-entropy loss computed on the 17-record training split (`39,946` beats), across `5` fixed seeds (`0, 1, 2, 3, 4`).
   - Abstention & evaluation specification: primary coverage `0.80`, secondary coverages `[0.95, 0.90, 0.85]`, `ECE_BINS = 15` equal-width bins, cluster bootstrap `B = 1000` replicates with seed `20261125 + seed`, and Holm-Bonferroni adjustment across secondary contrasts.
 - **INCART symbol `n` exclusion record (verified 2026-11-26):**
   - In `wfdb.io.annotation.ann_label_table`, symbol `n` is defined as `Supraventricular escape beat`. Under Protocol v1.0 (`INCART_MAP`), `S` was specified as `{A, S}` and `n` was omitted, excluding `32` beats (`0.018%` of INCART beat annotations) during preprocessing. Because all preprocessing and model training were already locked under Amendment 3/4, `INCART_MAP` was not altered retroactively; the exclusion of these 32 `n` beats is documented here as a protocol limitation.
-- **Frozen software environment:** Recorded verbatim in `docs/environment_freeze.txt` (`Python 3.14.6`, `PyTorch 2.15.0+cpu`, `wfdb 5.2.0`; preprocessing was executed with `wfdb 4.1.2` as noted in Amendment 1).
+- **Frozen software environment:** Recorded verbatim in `docs/environment_freeze.txt` (`Python 3.14.6`, `PyTorch 2.15.0+cpu`, `wfdb 5.2.0`). **Protocol environment deviation note (logged 2026-11-26):** Protocol v1.0 initially anticipated Python 3.10/3.11, PyTorch 2.2.2, and `wfdb 4.1.2`, and no `requirements.txt` file was committed; all training, evaluation, and verification runs executed in the single frozen environment (`Python 3.14.6`, `PyTorch 2.15.0+cpu`, `wfdb 5.2.0`), and re-running `process_record("mitdb", 101)` in this environment reproduces the saved `mitdb_ds1.npz` arrays identically (`SHA-256 = 26dbcc852e9feb2b045b8fc67ba65ad283bd018af983b8344f1c4a28ee26ed3b`).
 
 ## Amendment 4: Detector Recall Diagnostics and Reporting Addition
 - **Date:** 2026-11-26. **Supervisor / PI sign-off:** Approved (Principal Investigator, 2026-11-26).

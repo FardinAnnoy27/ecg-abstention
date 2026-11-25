@@ -203,3 +203,7 @@ seed,rec,total_F,acc_F,err_F,mean_conf_acc_F
 - Exploratory CSV input: results/exploratory_aggregate_excl_I05_I57.csv (committed at b60b714)
 - Updated Figure 4 to suppress sparse low-confidence bins (requires 30+ beats/seed mean; removes 0.2-0.8 beat noise in [0.20, 0.267) bin)
 - Regenerated figures commit: 06f56bb8f171299a34ff7d44f1f930d547f46b0b
+
+## Environment & Parameter Verification (2026-11-26)
+- Verified fresh `ECGAbstainNet()` trainable parameters = `16,084` (`16,311` including 227 BatchNorm running-stats buffers).
+- Rebuilt MIT-BIH record `101` under frozen environment (`Python 3.14.6`, `wfdb 5.2.0`): exact bit-for-bit match with `data/processed/mitdb_ds1.npz` (`SHA-256 = 26dbcc852e9feb2b045b8fc67ba65ad283bd018af983b8344f1c4a28ee26ed3b`).
