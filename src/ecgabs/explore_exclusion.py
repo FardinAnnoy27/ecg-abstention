@@ -25,7 +25,7 @@ KEYS = ["total_gap", "thr_inc", "rank", "thr_ds2",
 
 def verify_log_incart():
     log_df = pd.read_csv("data/processed/log_incart.csv")
-    sub = log_df[log_df["record"].astype(str).isin(EXCL_RECS)]
+    sub = log_df[log_df["record"].astype(str).str.lstrip("I0").isin(EXCL_RECS)]
     excluded_kept = int(sub["kept"].sum())
     total_kept = int(log_df["kept"].sum())
     assert excluded_kept == 2110, f"Expected 2110 excluded beats in log_incart.csv, got {excluded_kept}"
