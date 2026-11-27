@@ -1,5 +1,20 @@
-data/
-preds/
-checkpoints/
+# Virtual environments & cache
+venv/
+.venv/
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+
+# Large raw ECG datasets (users download from PhysioNet)
+data/raw/
+*.dat
+*.hea
+*.atr
+
+# Large model weights (if >50MB, attach via GitHub Releases instead)
+*.pt
+*.pth
+*.ckpt
+*.h5
+data/
+preds/
