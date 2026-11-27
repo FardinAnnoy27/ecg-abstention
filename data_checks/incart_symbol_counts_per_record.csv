@@ -1,0 +1,76 @@
+record,header_comments,N,V,A,F,Q,n,R,B,S,+,j
+I01,"<age>: 65 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension | patient 1 | PVCs, noise",2413.0,344.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I02,"<age>: 65 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension | patient 1 | ventricular trigeminy, ventricular couplets",2445.0,229.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I03,"<age>: 59 <sex>: M <diagnoses> Acute MI | patient 2 | ST elevation, PVCs",2325.0,125.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I04,"<age>: 59 <sex>: M <diagnoses> Acute MI | patient 2 | bradycardia, tachycardia, PVCs, ventricular couplets, paroxysmal VT",2270.0,121.0,16.0,17.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I05,<age>: 59 <sex>: M <diagnoses> Acute MI | patient 2 | paroxysmal VT,1520.0,247.0,0.0,9.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I06,"<age>: 80 <sex>: M <diagnoses> Transient ischemic attack | patient 3 | ST changes, PVCs",2436.0,9.0,48.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I07,"<age>: 80 <sex>: M <diagnoses> Transient ischemic attack | patient 3 | PVCs, supraventricular triplets",2640.0,1.0,65.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I08,"<age>: 51 <sex>: F | patient 4 | ventricular bigeminy, ventricular couplets",1777.0,351.0,2.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+I09,"<age>: 68 <sex>: M | patient 5 | ventricular couplets, ventricular escape beats, AV nodal block 2 degree Moebits 1",2948.0,41.0,0.0,0.0,0.0,8.0,0.0,0.0,0.0,0.0,0.0
+I10,"<age>: 68 <sex>: M | patient 5 | tachycardia, AV nodal block 2 degree Moebits 1, noise",3599.0,83.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I11,"<age>: 68 <sex>: M | patient 5 | PVCs, AV nodal block 2 degree Moebits 1",2078.0,4.0,0.0,0.0,0.0,24.0,0.0,0.0,0.0,0.0,0.0
+I12,"<age>: 39 <sex>: F | patient 6 | ST depression, ventricular couplets",2800.0,6.0,1.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I13,<age>: 39 <sex>: F | patient 6 | PVCs,1793.0,230.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I14,"<age>: 39 <sex>: F | patient 6 | PVCs, baseline wander",1802.0,64.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I15,"<age>: 57 <sex>: M <diagnoses> Transient ischemic attack | patient 7 | ST depression, PVCs",2632.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I16,"<age>: 64 <sex>: M <diagnoses> Transient ischemic attack | patient 8 | right bundle branch block, polymorphic PVCs, noise",0.0,2.0,0.0,0.0,0.0,0.0,1520.0,0.0,0.0,0.0,0.0
+I17,"<age>: 64 <sex>: M <diagnoses> Transient ischemic attack | patient 8 | bradycardia, PVCs, right bundle branch block,",0.0,27.0,0.0,0.0,0.0,0.0,1646.0,0.0,0.0,0.0,0.0
+I18,"<age>: 18 <sex>: F | patient 9 | PVCs, numerous fusion beats",2662.0,366.0,0.0,56.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I19,"<age>: 18 <sex>: F | patient 9 | ventricular trigeminy, PVCs",1212.0,850.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+I20,"<age>: 59 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy | patient 10 | ventricular couplets, fusion beats; APCs, atrial couplets, blocked APCs, paroxysmal supraventricular tachycardia",2361.0,111.0,179.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I21,"<age>: 59 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy | patient 10 | PVCs, APCs, atrial couplets, blocked APCs",2072.0,8.0,104.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I22,"<age>: 59 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy | patient 10 | paroxysmal VT, APCs, atrial couplets, blocked APCs",2816.0,185.0,124.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I23,"<age>: 52 <sex>: M <diagnoses> Earlier MI | patient 11 | polymorphic PVCs, intraventricular block",2192.0,13.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I24,"<age>: 52 <sex>: M <diagnoses> Earlier MI | patient 11 | PVCs,   ST depression",2565.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I25,<age>: 66 <sex>: F <diagnoses> Sinus node dysfunction | patient 12 | paroxysmal VT,1705.0,5.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I26,"<age>: 66 <sex>: F <diagnoses> Sinus node dysfunction | patient 12 | ventricular couplets, paroxysmal supraventricular tachycardia",1498.0,4.0,5.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0
+I27,"<age>: 60 <sex>: M | patient 13 | ventricular bigeminy, trigeminy, PVCs",1885.0,720.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I28,<age>: 60 <sex>: M | patient 13 | PVCs on bradycardia,1713.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I29,"<age>: 41 <sex>: F | patient 14 | PVCs, couplets, paroxysmal VT, noise",1837.0,783.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+I30,<age>: 41 <sex>: F | patient 14 | VT,1706.0,756.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I31,"<age>: 41 <sex>: F | patient 14 | paroxysmal VT, baseline wander",1844.0,1365.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+I32,<age>: 41 <sex>: F | patient 14 | ventricular bigeminy,1562.0,57.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I33,"<age>: 40 <sex>: M | patient 15 | PVCs, SVEBs,  supraventricular couplets",1245.0,1.0,591.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I34,"<age>: 40 <sex>: M | patient 15 | SVEBs, couplets,  paroxysmal supraventricular tachycardia with aberrated QRS",1429.0,0.0,536.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I35,"<age>: 38 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy | patient 16 | ventricular couplets, fusion beats on tachycardia",3200.0,458.0,0.0,18.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I36,"<age>: 38 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy | patient 16 | PVCs, ventricular couplets as bigeminy",3449.0,450.0,0.0,12.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I37,"<age>: 38 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy | patient 16 | PVCs on bradycardia",2009.0,452.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I38,"<age>: 60 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension | patient 17 | PVCs, couplets, triplets on tachycardia",2153.0,545.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+I39,"<age>: 60 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension | patient 17 | PVCs and couplets on bradycardia",1462.0,313.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I40,"<age>: 66 <sex>: M <diagnoses> Transient ischemic attack | patient 18 | PVCs, ventricular bigeminy, ST change",2568.0,92.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I41,"<age>: 66 <sex>: M <diagnoses> Transient ischemic attack | patient 18 | PVCs, sinus arrhythmia, noise",1624.0,1.0,5.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I42,"<age>: 19 <sex>: M | patient 19 | PVCs, ventricular couplets, ventricular bigeminy, paroxysmal VT",1546.0,1554.0,0.0,9.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I43,"<age>: 19 <sex>: M | patient 19 | PVCs, ventricular couplets, ventricular bigeminy, paroxysmal VT, ventricular rhythm",1087.0,1120.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I44,"<age>: 53 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy | patient 20 | PVCs, paroxysmal VT",1803.0,684.0,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I45,"<age>: 53 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy | patient 20 | ventricular couplets",1437.0,491.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I46,"<age>: 53 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy | patient 20 | PVCs on tachycardia, fusion beats",2232.0,422.0,1.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I47,"<age>: 68 <sex>: F <diagnoses> Earlier MI | patient 21 | PVCs on sinus arrhythmia, ventricular bigeminy",1859.0,93.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I48,"<age>: 68 <sex>: F <diagnoses> Earlier MI | patient 21 | PVCs, ventricular couplets",2119.0,235.0,2.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I49,"<age>: 70 <sex>: M | patient 22 | PVCs on bradycardia, atrial fibrillation",2120.0,27.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+I50,"<age>: 70 <sex>: M | patient 22 | PVCs, tachycardia, atrial fibrillation, ST depression",2994.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+I51,"<age>: 56 <sex>: M | patient 23 | PVCs on tachycardia, bigeminy, trigeminy",1970.0,803.0,3.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I52,"<age>: 56 <sex>: M | patient 23 | PVCs on bradycardia, ventricular bigeminy",1610.0,137.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I53,"<age>: 56 <sex>: M | patient 23 | PVCs, ventricular couplets and R-on-T",1151.0,1111.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I54,"<age>: 74 <sex>: M <diagnoses> Earlier MI | patient 24 | PVCs, ventricular couplets, paroxysmal VT, noise",2340.0,22.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I55,<age>: 74 <sex>: M <diagnoses> Earlier MI | patient 24 | paroxysmal VT,2148.0,17.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I56,"<age>: 74 <sex>: M <diagnoses> Earlier MI | patient 24 | PVCs , positional form and HR change",1672.0,7.0,26.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I57,"<age>: 45 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension | patient 25 | fusion beats, ventricular couplets on tachycardia",2842.0,21.0,3.0,3.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0
+I58,"<age>: 45 <sex>: F <diagnoses> Coronary artery disease, arterial hypertension | patient 25 | PVCs on bradycardia",2313.0,12.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I59,"<age>: 49 <sex>: F | patient 26 | PVCs, ventricular couplets, ST elevation",2026.0,81.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,41.0
+I60,<age>: 49 <sex>: F | patient 26 | ST elevation,2424.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,51.0
+I61,"<age>: 49 <sex>: F | patient 26 | positional changes, bradycardia",1453.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I62,"<age>: 58 <sex>: M <diagnoses> Acute MI | patient 27 | ventricular rhythm, ST elevation",1453.0,795.0,5.0,12.0,0.0,0.0,0.0,0.0,4.0,0.0,0.0
+I63,<age>: 58 <sex>: M <diagnoses> Acute MI | patient 27 | PVCs,1847.0,138.0,0.0,8.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+I64,"<age>: 58 <sex>: M <diagnoses> Acute MI | patient 27 | PVCs, negative T",1887.0,23.0,0.0,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I65,"<age>: 58 <sex>: F | patient 28 | PVCs, couplets, paroxysmal VT, fusion beats on tachycardia",2273.0,382.0,2.0,4.0,0.0,0.0,0.0,0.0,3.0,0.0,0.0
+I66,"<age>: 58 <sex>: F | patient 28 | paroxysmal VT, noise",2139.0,200.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+I67,<age>: 58 <sex>: F | patient 28 | paroxysmal VT on tachycardia,2438.0,531.0,0.0,1.0,0.0,0.0,0.0,0.0,5.0,0.0,0.0
+I68,"<age>: 62 <sex>: M | patient 29 | PVCs, WPW",2481.0,161.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+I69,"<age>: 62 <sex>: M | patient 29 | PVCs and ventricular couplets on bradycardia, WPW",2000.0,167.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+I70,"<age>: 64 <sex>: M | patient 30 | SVEBs with wide QRS, WPW",1540.0,0.0,126.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+I71,"<age>: 64 <sex>: M | patient 30 | paroxysmal atrial fibrillation, WPW, bundle-branch blocks",1627.0,0.0,35.0,0.0,0.0,0.0,8.0,0.0,0.0,7.0,0.0
+I72,"<age>: 73 <sex>: M <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy | patient 31 | PVCs and couplets on tachycardia",1876.0,386.0,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I73,"<age>: 73 <sex>: M <diagnoses> Coronary artery disease, arterial hypertension, left ventricular hypertrophy | patient 31 | PVCs on bradycardia, SVEBs, couplets",1890.0,70.0,32.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I74,<age>: 66 <sex>: M <diagnoses> Earlier MI | patient 32 | numerous fusion beats and PVCs on tachycardia,2083.0,274.0,0.0,48.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+I75,<age>: 66 <sex>: M <diagnoses> Earlier MI | patient 32 | PVCs and paroxysmal VT on bradycardia,1483.0,613.0,0.0,7.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
