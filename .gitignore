@@ -21,3 +21,6 @@ preds/
 
 models_resnet/
 preds_resnet/
+
+models_reverse/
+preds_reverse/
