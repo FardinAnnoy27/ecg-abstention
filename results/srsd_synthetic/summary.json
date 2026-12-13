@@ -1,0 +1,58 @@
+{
+  "locked": {
+    "N": 50000,
+    "seeds": 200,
+    "pi": 0.2,
+    "coverage": 0.8,
+    "shift_b": 1.5
+  },
+  "A": {
+    "mean_T_thr": 0.060333775000000006,
+    "mean_T_rank": -0.00027162499999999984
+  },
+  "B": {
+    "alpha": 0.4,
+    "mono_grid": [
+      {
+        "alpha": 1.0,
+        "mean_T_rank": -0.00027162499999999984
+      },
+      {
+        "alpha": 0.8,
+        "mean_T_rank": 0.02538725
+      },
+      {
+        "alpha": 0.6,
+        "mean_T_rank": 0.036754249999999995
+      },
+      {
+        "alpha": 0.4,
+        "mean_T_rank": 0.04540525000000001
+      }
+    ],
+    "mono_spearman": 1.0,
+    "mean_T_thr": 0.0,
+    "mean_T_rank": 0.04540525000000001
+  },
+  "C": {
+    "mc_reference": {
+      "T_thr": 0.023360999999999993,
+      "T_rank": 0.03601750000000001,
+      "dominant": "T_rank"
+    },
+    "seed_agreement": 1.0,
+    "mean_T_thr": 0.023307900000000003,
+    "mean_T_rank": 0.036754249999999995
+  },
+  "checks": {
+    "A_rank_near_zero": false,
+    "A_thr_detected": true,
+    "B_thr_insensitive": true,
+    "B_rank_detected": true,
+    "B_monotone": true,
+    "C_identity": true,
+    "C_both_terms_nonneg": true,
+    "C_dominant_agreement": true
+  },
+  "all_pass": false
+}
