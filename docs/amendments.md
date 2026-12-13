@@ -147,3 +147,43 @@ not that it detects threshold failures in real data.
 - The ResNet comparison differs from ECGAbstainNet in depth, channel width, and downsampling
   (strided convolution versus max pooling). Reported as a confound, not as an effect of
   residual connections.
+
+## Amendment 6: Pre-registered bidirectional audit (INCART -> MIT-BIH)
+
+**Status.** Pre-registered after completion of forward Amendment 5 (commit 1121fe7) and
+before any reverse-direction (INCART-trained) model training or MIT-BIH evaluation.
+
+### 1. Patient-level split of INCART (locked)
+- Total INCART patients: 32.
+- Held-out validation fraction: 0.25 (8 validation patients,
+  24 training patients), assigned via a single deterministic permutation
+  (`np.random.default_rng(42)`) fixed across all seeds `[0, 1, 2, 3, 4]`.
+- Exact split recorded in `docs/amendment6_split.json`:
+  - `train_patients`: [1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 24, 25, 26, 29, 30, 31] (n = 124940 beats; class counts = [112811, 1898, 10116, 115])
+  - `val_patients`: [6, 8, 19, 20, 23, 27, 28, 32] (n = 47553 beats; class counts = [37888, 34, 9533, 98])
+
+### 2. Class support rule
+- INCART contains 213 total class F beats across all 32 patients. Under the Amendment 3
+  support rule, class F (and any other class) will be reported as **not estimable** if it
+  fails minimum support in either the INCART train/validation split or the MIT-BIH test split.
+
+### 3. Primary endpoint and statistical inference
+- Architecture: `ECGAbstainNet` trained from scratch on `INCART_TRAIN` across the 5 seeds
+  `[0, 1, 2, 3, 4]` using the identical hyperparameters, loss weighting, and per-training-split
+  RR normalization as `train.py`.
+- Primary contrast: reverse frozen-threshold selective risk gap at 80% target coverage,
+  defined as `Delta_rev = R_MIT_DS2(tau_INCART_VAL) - R_INCART_VAL(tau_INCART_VAL)`, where
+  `tau_INCART_VAL` is fixed on INCART validation at 80% coverage.
+- Secondary diagnostic: `MIT-BIH DS1` evaluated under the same frozen threshold `tau_INCART_VAL`.
+- Numerical precision: all logits cast to `float64` prior to softmax, threshold selection,
+  and AURC computation (`float32` softmax is not used).
+- Interval: within-seed patient/record cluster bootstrap (`N_BOOT = 1000`, `BOOT_SEED = 20261125`),
+  aggregated via the across-seed two-sided Student t-interval (`df = 4`, `t = 2.776445`),
+  without narrowing.
+
+### 4. Coverage confound handling
+- Realized coverage on MIT-BIH DS2 will be reported alongside selective risk for every seed.
+- Pre-specified validity band: `[0.70, 0.90]`. If across-seed mean realized coverage on MIT-BIH DS2
+  falls outside `[0.70, 0.90]`, the frozen-threshold selective risk difference is reported
+  descriptively as confounded by coverage drift, and no directional superiority/inferiority
+  claim is made.
