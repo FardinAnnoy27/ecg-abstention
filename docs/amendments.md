@@ -225,3 +225,20 @@ before any reverse-direction (INCART-trained) model training or MIT-BIH evaluati
 - **Endpoint confirmation:** `Delta_rev = R_MIT_DS2(tau_INCART_VAL) - R_INCART_VAL(tau_INCART_VAL)` (Target minus Source; positive values indicate higher selective risk on cross-source MIT-BIH DS2 than on within-source `INCART_VAL`), where `tau_INCART_VAL` is frozen on `INCART_VAL` at 80% target coverage in `float64`.
 - **Reference split and bootstrap limitation:** Because INCART is partitioned into `INCART_TRAIN` (24 patients) and `INCART_VAL` (8 patients) with no separate INCART test set, `INCART_VAL` serves both as the frozen-threshold calibration split and the within-source reference split. Within-seed patient-cluster bootstrap on `INCART_VAL` resamples only 8 clusters and is recorded as unstable; the across-seed two-sided Student t-interval (`df = 4`, `t = 2.776445`) across the 5 seeds on this fixed split (`split_seed = 42`) is the primary interval.
 - **Validity band note:** The `[0.70, 0.90]` realized-coverage validity band on MIT-BIH DS2 was pre-specified prior to any reverse-direction training or evaluation, with the forward Amendment 5 coverage drift (`0.45–0.57`) in view.
+
+## Results entry: Amendment 6 bidirectional evaluation (recorded 2026-12-14)
+
+- **Evaluated at commit:** `4946acbf54b295b872385eff50d356cb0e06596d` (`4946acb`, clean tree), descending from pinned commit `0ade332632f82787c7b77e9cd1ac7848505b4d3c` (`0ade332`) and Amendment 6 pre-registration commit `b219849` (all committed on `2026-12-14`, matching actual write/run date).
+- **Primary endpoint (`Delta_rev = R_MIT_DS2(tau_INCART_VAL) - R_INCART_VAL(tau_INCART_VAL)`, 80% target coverage, `float64`):**
+  - Across-seed mean = `+0.048404`; two-sided 95% Student $t$-interval ($\text{df}=4$) = `[-0.030189, +0.126997]`.
+  - Per-seed `delta_rev`: `[+0.0498, +0.1575, +0.0111, +0.0169, +0.0068]`.
+  - **Verdict (quoted verbatim from pre-registered rule):** `"descriptive only: across-seed mean realized MIT-BIH DS2 coverage 0.568 is outside the pre-specified band (0.7, 0.9); no directional claim"`
+- **Four recorded facts:**
+  1. **Coverage band not met:** The pre-registered realized-coverage validity band `[0.70, 0.90]` was not met on any seed (per-seed MIT-BIH DS2 coverage: `[0.597, 0.651, 0.518, 0.515, 0.561]`; across-seed mean = `0.5685`). The verdict is descriptive only, with no directional claim.
+  2. **Interval includes zero:** Although the point estimate (`+0.0484`) is positive on 4 of 5 seeds, the across-seed 95% interval (`[-0.0302, +0.1270]`) includes zero.
+  3. **Unmatched realized coverage:** Frozen thresholds set on `INCART_VAL` (`tau_INCART_VAL = [0.9514, 0.9156, 0.9690, 0.9574, 0.9774]`, realizing `0.800` coverage on `INCART_VAL`) yield `0.568` mean realized coverage on `MIT-BIH DS2`, so the primary contrast is not at matched coverage. Within-seed bootstrap intervals (`INCART_VAL` has 8 patient clusters) are descriptive only.
+  4. **Secondary diagnostic:** The `MIT-BIH DS1` evaluation at `tau_INCART_VAL` (`mean risk = 0.0665`, `mean coverage = 0.6408`, `mean AURC = 0.0822`) is diagnostic only and is not part of the primary claim.
+- **Methodological caveats:**
+  - **Boundary class support:** Class S in `INCART_VAL` passes the Amendment 3 support rule at the exact boundary (`34` beats across `5` patients); per-class S estimates on `INCART_VAL` rest on very few beats.
+  - **Multi-class max-softmax AURC:** Reverse AURC values (`MIT-BIH DS2`: `[0.0643, 0.1433, 0.0503, 0.0524, 0.0373]`; `INCART_VAL`: `[0.0062, 0.0109, 0.0067, 0.0052, 0.0057]`) are computed in `float64` without temperature scaling (`sm64`), subject to the recorded caveat that multi-class `max-softmax` ordering is not strictly invariant under temperature changes.
+  - **No post-hoc rescue:** No coverage-matched reverse analysis is reported as a primary result; any coverage-matched comparison (`tau` selected on `MIT-BIH DS2`) would be strictly exploratory/diagnostic unless pre-registered in a separate amendment.

@@ -1,0 +1,499 @@
+{
+  "direction": "INCART->MIT",
+  "endpoint": "Delta_rev = R_MIT_DS2(tau_INCART_VAL) - R_INCART_VAL(tau_INCART_VAL)",
+  "evaluated_at_commit": "4946acbf54b295b872385eff50d356cb0e06596d",
+  "pin": "0ade332632f82787c7b77e9cd1ac7848505b4d3c",
+  "primary_mean": 0.048403904180724065,
+  "primary_ci": [
+    -0.03018932606634974,
+    0.12699713442779786
+  ],
+  "mean_coverage_mit_ds2": 0.5684854604200323,
+  "coverage_band": [
+    0.7,
+    0.9
+  ],
+  "verdict": "descriptive only: across-seed mean realized MIT-BIH DS2 coverage 0.568 is outside the pre-specified band (0.7, 0.9); no directional claim",
+  "support": {
+    "incart_train": [
+      {
+        "class": 0,
+        "beats": 112811,
+        "patients": 24,
+        "estimable": true
+      },
+      {
+        "class": 1,
+        "beats": 1898,
+        "patients": 13,
+        "estimable": true
+      },
+      {
+        "class": 2,
+        "beats": 10116,
+        "patients": 22,
+        "estimable": true
+      },
+      {
+        "class": 3,
+        "beats": 115,
+        "patients": 6,
+        "estimable": true
+      }
+    ],
+    "incart_val": [
+      {
+        "class": 0,
+        "beats": 37888,
+        "patients": 8,
+        "estimable": true
+      },
+      {
+        "class": 1,
+        "beats": 34,
+        "patients": 5,
+        "estimable": true
+      },
+      {
+        "class": 2,
+        "beats": 9533,
+        "patients": 8,
+        "estimable": true
+      },
+      {
+        "class": 3,
+        "beats": 98,
+        "patients": 7,
+        "estimable": true
+      }
+    ],
+    "mit_ds2": [
+      {
+        "class": 0,
+        "beats": 44189,
+        "patients": 22,
+        "estimable": true
+      },
+      {
+        "class": 1,
+        "beats": 1824,
+        "patients": 16,
+        "estimable": true
+      },
+      {
+        "class": 2,
+        "beats": 3124,
+        "patients": 14,
+        "estimable": true
+      },
+      {
+        "class": 3,
+        "beats": 383,
+        "patients": 7,
+        "estimable": true
+      }
+    ]
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "tau_incart_val": 0.9513677756464406,
+      "risk_mit_ds2": 0.0556175406565913,
+      "risk_incart_val": 0.005861942064034453,
+      "delta_rev": 0.04975559859255685,
+      "coverage_mit_ds2": 0.5972738287560582,
+      "coverage_incart_val": 0.7999915883330179,
+      "coverage_in_valid_band": false,
+      "aurc_mit_ds2": 0.06426675252093922,
+      "aurc_incart_val": 0.006208572881919865,
+      "secondary_mit_ds1": {
+        "risk": 0.09245316056732622,
+        "coverage": 0.6777830524566817,
+        "aurc": 0.09376898348250871
+      },
+      "per_class_mit_ds2": {
+        "class_0": {
+          "status": "estimable",
+          "beats": 44189,
+          "patients": 22,
+          "abstain_rate": 0.3980402362578922,
+          "selective_risk": 0.051165413533834636
+        },
+        "class_1": {
+          "status": "estimable",
+          "beats": 1824,
+          "patients": 16,
+          "abstain_rate": 0.7730263157894737,
+          "selective_risk": 0.4782608695652174
+        },
+        "class_2": {
+          "status": "estimable",
+          "beats": 3124,
+          "patients": 14,
+          "abstain_rate": 0.20454545454545459,
+          "selective_risk": 0.0032193158953722767
+        },
+        "class_3": {
+          "status": "estimable",
+          "beats": 383,
+          "patients": 7,
+          "abstain_rate": 0.7963446475195822,
+          "selective_risk": 1.0
+        }
+      },
+      "per_class_incart_val": {
+        "class_0": {
+          "status": "estimable",
+          "beats": 37888,
+          "patients": 8,
+          "abstain_rate": 0.208984375,
+          "selective_risk": 0.0055722389055722354
+        },
+        "class_1": {
+          "status": "estimable",
+          "beats": 34,
+          "patients": 5,
+          "abstain_rate": 0.7647058823529411,
+          "selective_risk": 0.125
+        },
+        "class_2": {
+          "status": "estimable",
+          "beats": 9533,
+          "patients": 8,
+          "abstain_rate": 0.1564040700723801,
+          "selective_risk": 0.004227804028848592
+        },
+        "class_3": {
+          "status": "estimable",
+          "beats": 98,
+          "patients": 7,
+          "abstain_rate": 0.7755102040816326,
+          "selective_risk": 0.9545454545454546
+        }
+      },
+      "boot_ci_lo": 0.012174013635151587,
+      "boot_ci_hi": 0.10697225643289085,
+      "boot_p_le0": 0.0
+    },
+    {
+      "seed": 1,
+      "tau_incart_val": 0.9155569798481541,
+      "risk_mit_ds2": 0.17297129557796742,
+      "risk_incart_val": 0.015456600599337622,
+      "delta_rev": 0.1575146949786298,
+      "coverage_mit_ds2": 0.6507471728594507,
+      "coverage_incart_val": 0.7999915883330179,
+      "coverage_in_valid_band": false,
+      "aurc_mit_ds2": 0.14326600629951106,
+      "aurc_incart_val": 0.010915558679146078,
+      "secondary_mit_ds1": {
+        "risk": 0.12248336522260617,
+        "coverage": 0.6926378669198513,
+        "aurc": 0.11596662922617591
+      },
+      "per_class_mit_ds2": {
+        "class_0": {
+          "status": "estimable",
+          "beats": 44189,
+          "patients": 22,
+          "abstain_rate": 0.32919957455475346,
+          "selective_risk": 0.17421226637878684
+        },
+        "class_1": {
+          "status": "estimable",
+          "beats": 1824,
+          "patients": 16,
+          "abstain_rate": 0.6754385964912281,
+          "selective_risk": 0.5067567567567568
+        },
+        "class_2": {
+          "status": "estimable",
+          "beats": 3124,
+          "patients": 14,
+          "abstain_rate": 0.4209346991037132,
+          "selective_risk": 0.024322830292979547
+        },
+        "class_3": {
+          "status": "estimable",
+          "beats": 383,
+          "patients": 7,
+          "abstain_rate": 0.524804177545692,
+          "selective_risk": 0.3626373626373627
+        }
+      },
+      "per_class_incart_val": {
+        "class_0": {
+          "status": "estimable",
+          "beats": 37888,
+          "patients": 8,
+          "abstain_rate": 0.1995882601351351,
+          "selective_risk": 0.007353426103013927
+        },
+        "class_1": {
+          "status": "estimable",
+          "beats": 34,
+          "patients": 5,
+          "abstain_rate": 0.7352941176470589,
+          "selective_risk": 0.11111111111111116
+        },
+        "class_2": {
+          "status": "estimable",
+          "beats": 9533,
+          "patients": 8,
+          "abstain_rate": 0.19720969264659605,
+          "selective_risk": 0.04429635437083501
+        },
+        "class_3": {
+          "status": "estimable",
+          "beats": 98,
+          "patients": 7,
+          "abstain_rate": 0.44897959183673475,
+          "selective_risk": 0.4629629629629629
+        }
+      },
+      "boot_ci_lo": 0.045482574994027865,
+      "boot_ci_hi": 0.3172564013756566,
+      "boot_p_le0": 0.001
+    },
+    {
+      "seed": 2,
+      "tau_incart_val": 0.9689752743068154,
+      "risk_mit_ds2": 0.018682475915597352,
+      "risk_incart_val": 0.007570579885389783,
+      "delta_rev": 0.011111896030207569,
+      "coverage_mit_ds2": 0.5177504038772214,
+      "coverage_incart_val": 0.7999915883330179,
+      "coverage_in_valid_band": false,
+      "aurc_mit_ds2": 0.05030846319597934,
+      "aurc_incart_val": 0.0067099527597435545,
+      "secondary_mit_ds1": {
+        "risk": 0.03754823905712201,
+        "coverage": 0.568933459925627,
+        "aurc": 0.07686520345767606
+      },
+      "per_class_mit_ds2": {
+        "class_0": {
+          "status": "estimable",
+          "beats": 44189,
+          "patients": 22,
+          "abstain_rate": 0.47749439905858926,
+          "selective_risk": 0.008099094807050955
+        },
+        "class_1": {
+          "status": "estimable",
+          "beats": 1824,
+          "patients": 16,
+          "abstain_rate": 0.762609649122807,
+          "selective_risk": 0.5196304849884527
+        },
+        "class_2": {
+          "status": "estimable",
+          "beats": 3124,
+          "patients": 14,
+          "abstain_rate": 0.34314980793854033,
+          "selective_risk": 0.0009746588693957392
+        },
+        "class_3": {
+          "status": "estimable",
+          "beats": 383,
+          "patients": 7,
+          "abstain_rate": 0.8302872062663186,
+          "selective_risk": 1.0
+        }
+      },
+      "per_class_incart_val": {
+        "class_0": {
+          "status": "estimable",
+          "beats": 37888,
+          "patients": 8,
+          "abstain_rate": 0.20586993243243246,
+          "selective_risk": 0.006082159000265874
+        },
+        "class_1": {
+          "status": "estimable",
+          "beats": 34,
+          "patients": 5,
+          "abstain_rate": 0.7647058823529411,
+          "selective_risk": 0.125
+        },
+        "class_2": {
+          "status": "estimable",
+          "beats": 9533,
+          "patients": 8,
+          "abstain_rate": 0.17088010070282178,
+          "selective_risk": 0.007844129554655854
+        },
+        "class_3": {
+          "status": "estimable",
+          "beats": 98,
+          "patients": 7,
+          "abstain_rate": 0.5714285714285714,
+          "selective_risk": 1.0
+        }
+      },
+      "boot_ci_lo": -0.005027987142535178,
+      "boot_ci_hi": 0.035967073429461975,
+      "boot_p_le0": 0.087
+    },
+    {
+      "seed": 3,
+      "tau_incart_val": 0.9574109456913719,
+      "risk_mit_ds2": 0.021244071649747176,
+      "risk_incart_val": 0.004363598128384383,
+      "delta_rev": 0.016880473521362793,
+      "coverage_mit_ds2": 0.5152059773828757,
+      "coverage_incart_val": 0.7999915883330179,
+      "coverage_in_valid_band": false,
+      "aurc_mit_ds2": 0.05239855861538231,
+      "aurc_incart_val": 0.005214427001216428,
+      "secondary_mit_ds1": {
+        "risk": 0.05353674581793122,
+        "coverage": 0.6314186248912097,
+        "aurc": 0.07347611325079391
+      },
+      "per_class_mit_ds2": {
+        "class_0": {
+          "status": "estimable",
+          "beats": 44189,
+          "patients": 22,
+          "abstain_rate": 0.48770055896263775,
+          "selective_risk": 0.012059369202226389
+        },
+        "class_1": {
+          "status": "estimable",
+          "beats": 1824,
+          "patients": 16,
+          "abstain_rate": 0.7900219298245614,
+          "selective_risk": 0.577023498694517
+        },
+        "class_2": {
+          "status": "estimable",
+          "beats": 3124,
+          "patients": 14,
+          "abstain_rate": 0.2173495518565941,
+          "selective_risk": 0.0004089979550102596
+        },
+        "class_3": {
+          "status": "estimable",
+          "beats": 383,
+          "patients": 7,
+          "abstain_rate": 0.877284595300261,
+          "selective_risk": 1.0
+        }
+      },
+      "per_class_incart_val": {
+        "class_0": {
+          "status": "estimable",
+          "beats": 37888,
+          "patients": 8,
+          "abstain_rate": 0.20858847128378377,
+          "selective_risk": 0.003935300983825218
+        },
+        "class_1": {
+          "status": "estimable",
+          "beats": 34,
+          "patients": 5,
+          "abstain_rate": 0.8529411764705882,
+          "selective_risk": 0.6
+        },
+        "class_2": {
+          "status": "estimable",
+          "beats": 9533,
+          "patients": 8,
+          "abstain_rate": 0.15808245043532987,
+          "selective_risk": 0.0023673062546722967
+        },
+        "class_3": {
+          "status": "estimable",
+          "beats": 98,
+          "patients": 7,
+          "abstain_rate": 0.7346938775510203,
+          "selective_risk": 1.0
+        }
+      },
+      "boot_ci_lo": 0.002518348361583586,
+      "boot_ci_hi": 0.04033451836734316,
+      "boot_p_le0": 0.004
+    },
+    {
+      "seed": 4,
+      "tau_incart_val": 0.9773604740898959,
+      "risk_mit_ds2": 0.014458871344818935,
+      "risk_incart_val": 0.007702013563955612,
+      "delta_rev": 0.0067568577808633234,
+      "coverage_mit_ds2": 0.5614499192245558,
+      "coverage_incart_val": 0.7999915883330179,
+      "coverage_in_valid_band": false,
+      "aurc_mit_ds2": 0.037335540367627464,
+      "aurc_incart_val": 0.005657050204773147,
+      "secondary_mit_ds1": {
+        "risk": 0.026604215456674463,
+        "coverage": 0.6334559696178496,
+        "aurc": 0.05076859024286173
+      },
+      "per_class_mit_ds2": {
+        "class_0": {
+          "status": "estimable",
+          "beats": 44189,
+          "patients": 22,
+          "abstain_rate": 0.42877186630156827,
+          "selective_risk": 0.00693288962839711
+        },
+        "class_1": {
+          "status": "estimable",
+          "beats": 1824,
+          "patients": 16,
+          "abstain_rate": 0.8212719298245614,
+          "selective_risk": 0.5521472392638036
+        },
+        "class_2": {
+          "status": "estimable",
+          "beats": 3124,
+          "patients": 14,
+          "abstain_rate": 0.2986555697823303,
+          "selective_risk": 0.001369237790962985
+        },
+        "class_3": {
+          "status": "estimable",
+          "beats": 383,
+          "patients": 7,
+          "abstain_rate": 0.8851174934725848,
+          "selective_risk": 1.0
+        }
+      },
+      "per_class_incart_val": {
+        "class_0": {
+          "status": "estimable",
+          "beats": 37888,
+          "patients": 8,
+          "abstain_rate": 0.19731841216216217,
+          "selective_risk": 0.007957385242667314
+        },
+        "class_1": {
+          "status": "estimable",
+          "beats": 34,
+          "patients": 5,
+          "abstain_rate": 0.8823529411764706,
+          "selective_risk": 0.0
+        },
+        "class_2": {
+          "status": "estimable",
+          "beats": 9533,
+          "patients": 8,
+          "abstain_rate": 0.20224483373544533,
+          "selective_risk": 0.0039447731755424265
+        },
+        "class_3": {
+          "status": "estimable",
+          "beats": 98,
+          "patients": 7,
+          "abstain_rate": 0.7857142857142857,
+          "selective_risk": 1.0
+        }
+      },
+      "boot_ci_lo": -0.007570385551891543,
+      "boot_ci_hi": 0.026787926198724055,
+      "boot_p_le0": 0.184
+    }
+  ]
+}
