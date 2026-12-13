@@ -1,0 +1,44 @@
+{
+  "lambda": 0.1,
+  "percentile": 95,
+  "M": 11.224496931008398,
+  "per_seed": [
+    {
+      "seed": 0,
+      "shift": 6.7222229069966275,
+      "n_train": 39946,
+      "n_val": 10610,
+      "checkpoint_sha256_epochs": 15
+    },
+    {
+      "seed": 1,
+      "shift": 6.896818647243855,
+      "n_train": 39946,
+      "n_val": 10610,
+      "checkpoint_sha256_epochs": 15
+    },
+    {
+      "seed": 2,
+      "shift": 9.236067947877537,
+      "n_train": 39946,
+      "n_val": 10610,
+      "checkpoint_sha256_epochs": 15
+    },
+    {
+      "seed": 3,
+      "shift": 11.721604176791114,
+      "n_train": 39946,
+      "n_val": 10610,
+      "checkpoint_sha256_epochs": 15
+    },
+    {
+      "seed": 4,
+      "shift": 8.444461365188292,
+      "n_train": 39946,
+      "n_val": 10610,
+      "checkpoint_sha256_epochs": 15
+    }
+  ],
+  "shift_mean": 8.604235008819483,
+  "shift_sd": 2.0371531111260333
+}
