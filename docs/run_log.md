@@ -210,3 +210,8 @@ seed,rec,total_F,acc_F,err_F,mean_conf_acc_F
 
 ## Terminology Addendum Logged (2026-11-26)
 - Added dated Terminology Addendum to `docs/amendments.md` clarifying internal version-control lock wording vs. external pre-registration.
+
+## Provenance & Remote Head Final Verification (2026-12-14T08:24:54Z)
+- Command: \git merge-base --is-ancestor 7f07401 c4312a0\ -> exit status \0\ (confirms no force-push history rewrite).
+- Raw HTTP response with headers archived in \docs/github_events_raw_response.txt\ at commit \c4312a0\ (server \Date: Mon, 14 Dec 2026 08:23:08 GMT\, \Cache-Control: public, max-age=300, s-maxage=300\; cached response did not include 2026-12-14 session pushes).
+- Remote head check at 6-12-14T08:23:12Z\: \c4312a06877bcb875f0b39fe0de805a37b68e5bf\ (efs/heads/main\).
