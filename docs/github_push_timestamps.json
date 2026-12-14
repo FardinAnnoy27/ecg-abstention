@@ -1,12 +1,60 @@
 {
-  "queried_at_utc": "2026-12-14T08:10:25Z",
-  "note": "Re-queried GitHub /events API after propagation window; only baseline PushEvent 28696785192 present; 2026-12-14 session pushes not externally timestamped in API archive.",
-  "push_events": [
+  "queried_at_utc": "2026-12-14T08:17:06Z",
+  "endpoint": "https://api.github.com/repos/FardinAnnoy27/ecg-abstention/events?per_page=30",
+  "note": "Queried GitHub /events API at the recorded UTC timestamp; only baseline PushEvent 28696785192 was returned; 2026-12-14 session pushes were absent from the API response.",
+  "raw_events_response": [
     {
       "id": "28696785192",
-      "created_at": "2026-11-27T18:04:23Z",
-      "head": "53085ce4d4243db9122ff610228ce858264fcc02",
-      "before": "e520bbfedbe523fe17f75e9be958740c7664ec8c"
+      "type": "PushEvent",
+      "actor": {
+        "id": 284407961,
+        "login": "FardinAnnoy27",
+        "display_login": "FardinAnnoy27",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/FardinAnnoy27",
+        "avatar_url": "https://avatars.githubusercontent.com/u/284407961?"
+      },
+      "repo": {
+        "id": 1474752396,
+        "name": "FardinAnnoy27/ecg-abstention",
+        "url": "https://api.github.com/repos/FardinAnnoy27/ecg-abstention"
+      },
+      "payload": {
+        "repository_id": 1474752396,
+        "push_id": 52153132175,
+        "ref": "refs/heads/main",
+        "head": "53085ce4d4243db9122ff610228ce858264fcc02",
+        "before": "e520bbfedbe523fe17f75e9be958740c7664ec8c"
+      },
+      "public": true,
+      "created_at": "2026-11-27T18:04:23Z"
+    },
+    {
+      "id": "28685603191",
+      "type": "CreateEvent",
+      "actor": {
+        "id": 284407961,
+        "login": "FardinAnnoy27",
+        "display_login": "FardinAnnoy27",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/FardinAnnoy27",
+        "avatar_url": "https://avatars.githubusercontent.com/u/284407961?"
+      },
+      "repo": {
+        "id": 1474752396,
+        "name": "FardinAnnoy27/ecg-abstention",
+        "url": "https://api.github.com/repos/FardinAnnoy27/ecg-abstention"
+      },
+      "payload": {
+        "ref": "main",
+        "ref_type": "branch",
+        "full_ref": "refs/heads/main",
+        "master_branch": "main",
+        "description": null,
+        "pusher_type": "user"
+      },
+      "public": true,
+      "created_at": "2026-11-27T18:02:16Z"
     }
   ]
 }
